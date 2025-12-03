@@ -1,0 +1,94 @@
+.loaderContainer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: #0f172a;
+    /* Dark Navy/Black */
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: fadeOutBackground 0.5s ease-in-out 2.5s forwards;
+}
+
+.logoContainer {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    animation: scaleAndFade 0.8s ease-in-out 2s forwards;
+}
+
+.logoText {
+    font-size: 3rem;
+    font-weight: 800;
+    color: #fff;
+    text-transform: uppercase;
+    letter-spacing: 0.2rem;
+    text-shadow: 0 0 20px #394a68, 0 0 40px #394a68;
+    animation: pulse 1.5s infinite ease-in-out;
+}
+
+.subtitle {
+    margin-top: 1rem;
+    font-size: 1rem;
+    color: #94a3b8;
+    letter-spacing: 0.1rem;
+    opacity: 0;
+    animation: fadeIn 0.5s ease-out 0.5s forwards;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+        text-shadow: 0 0 20px #394a68;
+    }
+
+    50% {
+        transform: scale(1.05);
+        text-shadow: 0 0 40px #394a68, 0 0 60px #394a68;
+    }
+
+    100% {
+        transform: scale(1);
+        text-shadow: 0 0 20px #394a68;
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes scaleAndFade {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(3);
+        opacity: 0;
+    }
+}
+
+@keyframes fadeOutBackground {
+    0% {
+        opacity: 1;
+        pointer-events: all;
+    }
+
+    100% {
+        opacity: 0;
+        pointer-events: none;
+    }
+}

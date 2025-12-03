@@ -1,0 +1,111 @@
+.dashboard {
+    display: flex;
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+    position: relative;
+    background-color: #0f172a;
+}
+
+.backgroundWrapper {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+}
+
+/* SIDEBAR WRAPPER */
+.sidebarWrapper {
+    height: 100%;
+    z-index: 50;
+    position: relative;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.mainContent {
+    flex: 1;
+    height: 100%;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    z-index: 10;
+}
+
+/* BOTÃO DE MENU (Visível apenas no mobile) */
+.mobileMenuToggle {
+    display: none;
+    /* Desktop */
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    z-index: 60;
+    background: rgba(15, 23, 42, 0.8);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #fff;
+    padding: 0.6rem;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.overlay {
+    display: none;
+}
+
+/* --- MOBILE STYLES (< 768px) --- */
+@media (max-width: 768px) {
+    .dashboard {
+        flex-direction: column;
+    }
+
+    .mobileMenuToggle {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .sidebarWrapper {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 100vh;
+        width: 85%;
+        /* Largura da sidebar no mobile */
+        max-width: 320px;
+        transform: translateX(-100%);
+        /* Esconde por padrão */
+        box-shadow: 10px 0 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .sidebarWrapper.open {
+        transform: translateX(0);
+        /* Mostra quando aberto */
+    }
+
+    /* Fundo escuro quando menu abre */
+    .overlay {
+        display: block;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        background: rgba(0, 0, 0, 0.7);
+        backdrop-filter: blur(2px);
+        z-index: 40;
+        animation: fadeIn 0.3s;
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
