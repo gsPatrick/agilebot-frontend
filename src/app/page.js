@@ -1,11 +1,19 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { useRouter } from 'next/navigation';
 import Sidebar from '../components/Sidebar/Sidebar';
 import ChatWindow from '../components/ChatWindow';
 import styles from './page.module.css';
 
 export default function Home() {
+  const router = useRouter();
+
+  // 🔥 Redirecionamento automático
+  useEffect(() => {
+    router.push('/login');
+  }, [router]);
+
   const [selectedContact, setSelectedContact] = useState(null);
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
@@ -32,6 +40,7 @@ export default function Home() {
         isOpen={isSidebarOpen}
         onClose={() => setIsSidebarOpen(false)}
       />
+
       <main className={styles.mainContent}>
         <ChatWindow
           contact={selectedContact}
